@@ -14,11 +14,11 @@ This research establishes conditions under which an assurance provider can reuse
 
 Our research direction is to support the mathematical infrastructure through which audit firms, internal audit functions, risk professionals and other assurance providers can perform their own independent work. The aim is lower avoidable assurance workload **without weakening the required conclusion, the current evidence check or the responsible decision maker's authority**.
 
-**32 explicit named Lean theorems · 1,331 synthetic request histories · 16,384 asset-applicability combinations · 7 tracked files.**
+**32 original + 82 extension named Lean theorems · original exhaustive reference experiments + integrated comparative studies · 13 tracked files.**
 
 In a fixed synthetic four-request example, exact-context caching costs **62** model units and optimal envelope reuse costs **34** at the same justified verdicts. In a separate acquisition model, the optimal prospective cost changes from **22** to **7** when the recipient already independently qualified the relevant assets. These are different declared models, not measured savings; initial qualification is charged in the lifecycle example and sunk in the prospective comparison.
 
-[Formal proofs](Optimality.lean) · [Executable research](research.py) · [Reproduce](#6-reproduce) · [日本語](#日本語)
+[Original proofs](Optimality.lean) · [Lifecycle optimality](LifecycleOptimality.lean) · [Comparative evidence](#52-reproduced-comparative-evidence) · [Reproduce](#6-reproduce) · [日本語](#日本語)
 
 ## 1. Assurance as an accumulating mathematical asset
 
@@ -170,45 +170,117 @@ This gives a technology provider and an assurance provider a common framework fo
 
 The [IIA Artificial Intelligence Assurance Framework](https://www.theiia.org/en/content/artificial-intelligence/tools/assurance-framework/) provides relevant industry context for independent assurance, evidence and re-evaluation. This work is not an IIA endorsement, professional-standard compliance determination, audit opinion or certification.
 
+## 5.1 Fixed-objective lifecycle optimality
+
+The extension [LifecycleOptimality.lean](LifecycleOptimality.lean) uses the fixed-objective semantics in [Assurance Economics](https://github.com/GhostDriftTheory/beacon-finite-closure-economics). It asks how the maturity of assurance assets changes **the feasible system designs, investment, operation and change-response costs**, not how to choose or design the assurance objective.
+
+- A positive asset establishes a qualified evidence envelope; a negative asset establishes when an observation or assurance task is unnecessary for a supplied signature. Both must be currently applicable. Neither is a licence to omit a mandatory requirement.
+- Minimize installation, migration, operation, observation, proof construction, independent qualification, retention, revalidation and responsibility-ledger costs over legal policies. Separate per-period resource caps from total cost, and charge formation expenditure rather than treating all assets as prepaid.
+- An externally supplied schedule fixes the goal function, scope, mandatory obligations, version and authorization context. Design branches must follow that same schedule; only external events may advance an external branch. Unresolved responsibility is not erased by a change. An infeasible policy or contradictory evidence is not a successful assurance result.
+
+The structural certificate `FixedProblem` combines `GameFollows` and `GameAligned`. Theorems `same_external_history_same_contracts`, `fixed_value_exact`, `fixed_infeasible` and `fixed_policy_mandatory_verdict` connect noninterference, minimum worst-case cost, infeasibility and the mandatory four-valued judgment. A kernel-checked counterexample rejects a cost-1 branch with a different scope or meaning; the fixed-contract fixture has optimum 5. A cheaper admissible design under the *same* contract remains allowed. Wrong versions or authorization, premature termination and treating external change as an optimizer choice are rejected. External authority and the validity of the supplied semantics are assumptions, not automatically created or discovered.
+
+Earlier finite-tree results cover resource-constrained nonanticipating design/operation, exact policy cost, lexicographic waste elimination, and sufficient conditions for positive net value. The online predecessor and invariant-region results establish continued feasible response for all declared events if the region is invariant; they do not guarantee feasibility under arbitrary unknown future changes. Zero-cost redundant work is handled by a tie-break rather than a spurious economic gain.
+
+### 5.2 Reproduced comparative evidence
+
+The [supplemental study](experiments/goal_resolution.py) integrates three independent research modules and one [record of reproducible results](experiments/results.json). Every table below is a finite synthetic model; not an empirical acquisition, labour, sensor or monetary saving.
+
+| Research question | Executed comparison | Result |
+|---|---|---|
+| Complementarity of qualified positive and negative assets | 75 scenarios × 4 asset-capability conditions; integer DP vs independently generated MILP | 300 matching optimum checks, 1,356 epoch replays. In the 64-case sweep, joint assets strictly beat either single asset in 36 cases; interaction is not always strict. |
+| Maturity expands feasible system designs | Nonanticipating DP vs scenario-tree MILP; 20 additional settings | 170 solver matches; 336 semantic checks. Inherited maturity strictly reduces cost in 8 settings, newly enables feasibility in 7, ties in 4 and both are infeasible in 1. Newly prepaid asset formation strictly saves in **0** settings of that sweep. |
+| Formation and lifetime cost | Separate prior and next project under fixed requirements | Ordinary 15+27=42; formation 19+14=33. Additional transfer cost must be below 9 for strict saving. Includes incremental earlier formation expenditure. |
+| Purpose preservation over repeated events | Finite predecessor elimination with stable scope vs unrecoverable evidence withdrawal | 17→5→3→3 viable states vs 17→0→0. Failure to recover is explicit; inherited proof cannot substitute for missing current evidence. |
+| Fidelity of a supplied objective vs a mismatched proxy | 20 finite supports × 2 externally declared signatures; exact adaptive policy / independent MILP | 522 solver checks, 2,268 numerical contexts, 960 sensitivity comparisons. No automatic target construction. |
+
+A fixed authorized alternative need not be a business failure; a protection violation or unauthorized alternative cannot be reclassified as success. Whether equivalence is allowed is an input requirement. For the permission-and-protection signature, the following modes all face the same supplied evaluation semantics. The sound proxy-guard mode preserves safety but may be unable to settle a required conclusion; direct signature assessment does not require separate proxy resolution where that proxy is not itself an obligation.
+
+| Mode | Correctly resolved (of 236) | HOLD | Wrong final reports | Total model cost |
+|---|---:|---:|---:|---:|
+| Unguarded proxy (diagnostic, not a sound competitor) | 195 | 0 | 41 | 2,458 |
+| Sound proxy guard | 195 | 41 | 0 | 2,543 |
+| Independent joint assessment of signature and proxy | 236 | 0 | 0 | 2,089 |
+| Direct assessment of fixed signature | 236 | 0 | 0 | 1,987 |
+
+For the fixed detailed signature the corresponding direct cost is 1,996, with 236 resolved. Compared with the sound proxy guard, each signature has 15/20 settings with strict simultaneous gains (14/20 after one unit of extra resolution overhead per world). A required proxy remains mandatory if independently required by law or contract. The joint comparator resolves all worlds, too. Lower HOLD cost, larger extra qualification/semantic-validation cost, or a proxy that is already aligned can erase the economic advantage; equal capabilities and the same constraints give equal optimal values. This is a result about **faithfulness to a supplied target**, not a ranking or optimization of target candidates.
+
+### 5.3 Integrated change-response trace
+
+The new seven-period test fixes one external contract schedule before optimization, including an externally supplied requirement change. It exercises acquisition, qualification, retention, evidence withdrawal, re-observation, requalification and contradictory evidence. Across the four asset-retention ablations, all methods produce six certified periods and one safe INCONSISTENT stop; the latter is not counted as a success.
+
+| Asset retention capability | Total model cost |
+|---|---:|
+| Fresh direct assessment | 68 |
+| Positive assets | 65 |
+| Negative assets | 61 |
+| Both | 55 |
+
+Twelve independent DP/MILP comparisons agree, including high-retention-price and tight-withdrawal-budget counterexamples. In the former all methods cost 68; in the latter all are infeasible. Eight deliberate mutations are rejected, including goal rewriting, stale assets, loss of an outstanding duty, cost fabrication, acceptance of contradiction and unqualified responsibility discharge. The test is one declared trace, not a proof about every environment. The separate formal and computational models share the fixed-contract discipline but no full Python-to-Lean refinement theorem is claimed.
+
+The same external schedule was also tested under a separate equipment-cost condition: three fixed architecture candidates with declared installation, switching, running and supported observations; all period caps are 35 to accommodate those additional costs. The goal, evidence, obligations and protection conditions are unchanged.
+
+| Asset retention capability | Assurance cost | Equipment cost | Total |
+|---|---:|---:|---:|
+| Fresh direct assessment | 71 | 18 | 89 |
+| Positive assets | 66 | 16 | 82 |
+| Negative assets | 61 | 18 | 79 |
+| Both | 55 | 16 | 71 |
+
+All four again yield six certified periods and one safe stop. After withdrawal, the direct and negative-only plans keep the complete equipment, while positive and joint plans can switch to a selective configuration after requalification. This example demonstrates that qualified stock can affect the *optimal installed design and running cost*, not only assurance expense. Twelve further DP/MILP checks agree, and the independently generated MILP path is replayed. At high retention prices all cost 89, and a withdrawal-period cap of 12 makes all infeasible. The checker rejects an uninstalled probe, fabricated installation cost and a design branch that rewrites the goal. The equipment and prices are declared toy inputs, not learned or recommended designs for real systems.
+
+### 5.4 Fair comparison with established methods
+
+The independent comparators include exact rational trajectory enumeration, interval propagation, exhaustive unpruned menu enumeration, adaptive dynamic programming, and independently generated mixed-integer linear programs implemented with SciPy/HiGHS. A MILP match requires optimal solver status and agreement with the integer DP optimum; numerical optimization is not a kernel proof. Equal-capability methods are not claimed to be inferior. The original exact-cache and same-capability greedy comparisons also remain above.
+
+The research builds on established work: [Blackwell (1953), comparison of experiments](https://doi.org/10.1214/aoms/1177729032); [Howard (1966), information value](https://doi.org/10.1109/TSSC.1966.300074); [Manheim and Garrabrant (2018), proxy/Goodhart failures](https://arxiv.org/abs/1803.04585); [de Kleer (1986), assumption-based TMS](https://doi.org/10.1016/0004-3702(86)90080-9); [Feng et al. (2025), adaptive shielding](https://doi.org/10.1145/3720450); and [Shapiro et al., multistage stochastic programming](https://doi.org/10.1137/1.9780898718751.ch3). These are conceptual connections, not claims that those authors' implementations or commercial products were benchmarked. The contribution investigated here is the integration of current evidence, sufficient observation, positive/negative qualified assets, fixed-objective policy constraints, and lifecycle cost; neither generic optimization nor information-value principles are claimed to be exclusive.
+
 ## 6. Reproduce
 
-This is a compact public research release, not a commercial implementation. Lean 4.19.0 and Python 3.10+ use no third-party Lean or Python packages. The upstream theorem source is retrieved at the fixed revision and verified by SHA-256; it is not copied into this repository.
+This is a compact research release, not a commercial implementation. The original study requires Lean 4.19.0 and Python 3.10+ with standard libraries only. The supplemental experiments were verified with Python 3.12.16 and the separately pinned NumPy/SciPy versions. No third-party Lean package is needed.
 
-With Elan and the pinned Lean toolchain installed, from this repository's root on Linux:
+From the repository root on Linux, install the Lean toolchain and isolated research dependencies:
 
 ```sh
 elan toolchain install leanprover/lean4:v4.19.0
-bash run_all.sh
+python3 -m venv /tmp/beacon-research-env
+source /tmp/beacon-research-env/bin/activate
+python3 -m pip install -r requirements-research.txt
 ```
 
-Alternatively, supply the verified upstream file locally, and optionally an absolute Lean executable path:
+For full verification with local verified upstream sources, supply both files:
 
 ```sh
-LEAN=/absolute/path/to/lean bash run_all.sh /path/to/AssuranceEconomics.lean
+LEAN="$(elan which lean)" bash run_all.sh /path/to/AssuranceEconomics.lean /path/to/AssuranceSemantics.lean
 ```
 
-For the standalone Python experiments, with assertions enabled:
+For full verification directly from the published upstream repository, use `bash run_all.sh`. It downloads both exact sources from [the fixed Assurance Economics revision](https://github.com/GhostDriftTheory/beacon-finite-closure-economics/tree/37cb186679ae952c88bab2ca5b279861fc9f8664) (`37cb186679ae952c88bab2ca5b279861fc9f8664`) and verifies both SHA-256 digests before compiling. CI uses the same immutable pin in `run_all.sh`; no repository variable or mutable upstream branch reference is required.
+
+The original historical verification remains available: `bash run_all.sh --legacy` uses the old fixed upstream revision, and `bash run_all.sh /path/to/AssuranceEconomics.lean` uses a verified local source (legacy-only). Neither verifies the extension. Standalone Python checks:
 
 ```sh
-python3 research.py
-python3 research.py --json /tmp/assurance-optimality-results.json
+python3 -B research.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B experiments/goal_resolution.py --verify
 ```
 
-The full Lean run checks both the pinned foundation and the additional source, treating warnings as errors. The recorded local verification passed with:
+The full verification treats Lean warnings as errors. The local verification markers are:
 
 ```text
 AXIOM AUDIT PASSED: 445 theorems; 797 safe project declarations.
 OPTIMALITY AUDIT PASSED: 84 theorems; 163 safe declarations.
+SEMANTICS AUDIT PASSED: 209 theorems; 389 safe declarations.
+LIFECYCLE EXTENSION AUDIT PASSED: 278 local theorems; 528 local safe declarations; 487 combined theorems; 917 combined safe declarations.
 REGRESSIONS PASSED: exhaustive schedules, applicability and adaptive potentials
+All supplemental experiments reproduced byte-for-byte.
 ```
 
-There are **32 explicit new named theorem declarations**; the audit count of 84 includes generated declarations and is not another count of independent research results. The audit rejects project logical axioms and transitive dependencies outside the three standard axioms `propext`, `Quot.sound` and `Classical.choice`. The numerical certificates are kernel-checked, not native-evaluation proof shortcuts. The [CI workflow](.github/workflows/verify.yml) repeats these checks on the actual committed source; the badge above indicates its current status.
+The 82 named extension theorems comprise 60 carried research theorems and 22 additional integration theorems. The combined extension audit includes the 209 semantics theorems; generated declarations are not independent research findings. Audits reject project logical axioms and dependencies beyond `propext`, `Quot.sound`, `Classical.choice`. Numerical proof certificates are kernel-checked. The [CI workflow](.github/workflows/verify.yml) runs the same full checks; the badge represents the published branch.
 
-Only seven tracked files are required: this README, [Optimality.lean](Optimality.lean), [research.py](research.py), [run_all.sh](run_all.sh), [lean-toolchain](lean-toolchain), [the workflow](.github/workflows/verify.yml) and [NOTICE](NOTICE). Synthetic results are regenerated on demand instead of storing large duplicate trace files.
+The 13 tracked files retain the original seven and add just the lifecycle proof, three experiment modules, one consolidated results record and one dependency list. No upstream theorem source is copied into this repository. The supplemental verifier recomputes the consolidated JSON without overwriting it. Logs, caches and duplicate results are excluded.
 
 ### Related public work
 
-- [Beacon × Finite Closure — Assurance Economics](https://github.com/GhostDriftTheory/beacon-finite-closure-economics/tree/9dd8e74818fb425d1136855ad167a919b9a6075f) — the **actual pinned imported source**, including observation economics, exact transport, four-valued assurance assets and responsibility continuity. See also the later [executable asset-lifecycle companion](https://github.com/GhostDriftTheory/beacon-finite-closure-economics/tree/main/examples/asset-lifecycle), a related validation direction.
+- [Beacon × Finite Closure — Assurance Economics (fixed full verification revision)](https://github.com/GhostDriftTheory/beacon-finite-closure-economics/tree/37cb186679ae952c88bab2ca5b279861fc9f8664) — the pinned foundation and fixed-objective semantics extension, including observation economics, exact transport, four-valued assurance assets and responsibility continuity. See also the [executable asset-lifecycle companion](https://github.com/GhostDriftTheory/beacon-finite-closure-economics/tree/37cb186679ae952c88bab2ca5b279861fc9f8664/examples/asset-lifecycle). The historical [legacy-only revision](https://github.com/GhostDriftTheory/beacon-finite-closure-economics/tree/9dd8e74818fb425d1136855ad167a919b9a6075f) remains available through `bash run_all.sh --legacy`.
 - [Beacon × Finite Closure — Mathematical Foundations](https://github.com/GhostDriftTheory/beacon-finite-closure-foundations) — numerical assurance and finite closure.
 - [Responsibility OS Foundations](https://github.com/GhostDriftTheory/responsibility-os-foundations) — responsibility lineage and continuity.
 - [Gray-Zone Assurance](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance) — accounting-related assurance application research.
@@ -230,6 +302,10 @@ The research does not establish the complete formal equivalence of Python with L
 4世界の合成実験では、保証文脈が変化する4回の要求で、毎回新規構築76、同一文脈キャッシュ62、適用範囲を考慮した最適運用34となりました。一方、基準が毎回変われば全方式76となり、再利用が有利でない条件も明示しています。さらに、保証資産が期首に存在するか、受領側でも独立確認済みかに応じて、最適な観測の選択自体が変化する例について、任意の有限適応観測方策の下界と達成をLeanで証明しました。費用はすべて宣言した合成モデルの単位であり、実測された監査工数・金額ではありません。
 
 Beacon × 有限閉包の公開数理に接続しているのは、保証したい結論から必要な観測精度と保存すべき区別を導き、現在の適用条件を証明する部分です。一般的な最適化との区別も明確にしています。
+
+追加研究では、外部承認済みの保証目標・必須制約・意味・版を固定したまま、正負資産の形成、維持、再資格、設計、投資・運用・変更対応を最適化します。同じ外生履歴ならどの合法政策でも同じ契約を用いることを形式証明し、安価な別目標への切替を拒否します。保証目標自体の生成・選定・変更は対象外です。
+
+合成実験では、成熟資産の引継ぎが新たに実行可能となる条件、形成費込み42→33の例、目的の正確な意味に即した判定による195/236→236/236の確定と2543→1987の費用変化を示しました。また証拠撤回・再資格・外部要求変更を含む7期では、同じ6認定と1矛盾停止で68→55となります。同じ外部事象列で設備設置・切替・稼働費を加えた別条件では、設備費18→16、総費89→71となり、撤回後の設備選択も変わりました。高維持費や資源不足で利益・継続可能性が失われる反例も残しています。同等能力の一般最適化は同じ最適値を得るため、排他的優位・実測ROIではありません。
 
 **AIアシュアランスの実施だけでなく、独立した保証提供者自身が保証業務を行うための数理的技術基盤へ。** 本リポジトリは、そのための検証可能な研究成果です。
 

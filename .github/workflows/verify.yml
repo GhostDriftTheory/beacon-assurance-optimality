@@ -11,7 +11,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -37,6 +37,35 @@ jobs:
           set -euo pipefail
           test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.19.0'
           elan toolchain install leanprover/lean4:v4.19.0
+      - name: Verify exact source allowlist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/expected-files.txt" <<'EOF'
+          .github/workflows/verify.yml
+          LifecycleOptimality.lean
+          NOTICE
+          Optimality.lean
+          README.md
+          experiments/asset_economics.py
+          experiments/goal_resolution.py
+          experiments/lifecycle_economics.py
+          experiments/results.json
+          lean-toolchain
+          requirements-research.txt
+          research.py
+          run_all.sh
+          EOF
+          LC_ALL=C sort "$RUNNER_TEMP/expected-files.txt" > "$RUNNER_TEMP/expected-files.sorted"
+          LC_ALL=C git ls-files | LC_ALL=C sort > "$RUNNER_TEMP/actual-files.txt"
+          diff -u "$RUNNER_TEMP/expected-files.sorted" "$RUNNER_TEMP/actual-files.txt"
+      - name: Install pinned research dependencies in isolated environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/research-env"
+          "$RUNNER_TEMP/research-env/bin/python" -m pip install -r requirements-research.txt
+          echo "$RUNNER_TEMP/research-env/bin" >> "$GITHUB_PATH"
       - name: Verify pinned foundation, all proofs, axiom dependencies and synthetic experiments
         shell: bash
         run: |
